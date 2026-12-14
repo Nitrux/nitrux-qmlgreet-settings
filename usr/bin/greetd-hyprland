@@ -9,6 +9,16 @@
 set -eu
 
 
+# -- Load the system locale for the greeter session.
+
+if [ -r /etc/default/locale ]; then
+    set -a
+    # shellcheck source=/dev/null
+    . /etc/default/locale
+    set +a
+fi
+
+
 # -- Start Hyprland instance to launch greeter.
 
 exec dbus-run-session start-hyprland -- "$@" > /dev/null 2>&1
